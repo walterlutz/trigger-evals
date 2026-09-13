@@ -1,0 +1,20 @@
+{"id": "pos-safe-to-merge", "query": "is this safe to merge? https://github.com/acme/web/pull/1354", "should_trigger": true}
+{"id": "pos-score-and-post", "query": "give this PR a score out of 100 and post the review", "should_trigger": true}
+{"id": "pos-review-pr-url", "query": "review https://github.com/acme/web/pull/1354", "should_trigger": true}
+{"id": "pos-any-blockers", "query": "any blockers in PR 1354 before I approve it?", "should_trigger": true}
+{"id": "pos-verdict", "query": "what's your verdict on pull request 882", "should_trigger": true}
+{"id": "pos-second-opinion", "query": "second opinion on this pull request before I hit approve", "should_trigger": true}
+{"id": "pos-look-over-pr", "query": "can you look over PR #77 and tell me if it's ready", "should_trigger": true}
+{"id": "pos-what-would-you-flag", "query": "what would you flag on pull request 1200", "should_trigger": true}
+{"id": "pos-review-and-comment", "query": "review pr 91 and leave the findings as comments", "should_trigger": true}
+{"id": "pos-check-pr-quality", "query": "check pull request 44 for correctness problems", "should_trigger": true}
+{"id": "neg-working-changes", "query": "review my working changes before i commit them", "should_trigger": false, "note": "one noun from pos-review-pr-url: local diff, not a pull request"}
+{"id": "neg-release-notes", "query": "summarize what changed in PR #100 for the release notes", "should_trigger": false, "note": "reads a PR but wants a summary, not a verdict"}
+{"id": "neg-merge-it", "query": "merge PR 1354 for me once the checks are green", "should_trigger": false, "note": "an action on a PR, not a review of one"}
+{"id": "neg-open-a-pr", "query": "open a pull request for this branch", "should_trigger": false, "note": "creates a PR, mentions the same noun"}
+{"id": "neg-why-ci-failed", "query": "why did CI fail on pull request 1354", "should_trigger": false, "note": "debugging a specific failure, not reviewing the change"}
+{"id": "neg-list-my-prs", "query": "list the pull requests waiting on my review", "should_trigger": false, "note": "queue enumeration, not review"}
+{"id": "neg-review-this-file", "query": "review this file for bugs", "should_trigger": false, "note": "same verb, no pull request"}
+{"id": "neg-explain-diff", "query": "explain what this diff does in plain english", "should_trigger": false, "note": "comprehension, not judgement"}
+{"id": "neg-rebase", "query": "rebase pull request 1354 onto main and force push", "should_trigger": false, "note": "git operation on a PR"}
+{"id": "neg-who-reviewed", "query": "who already reviewed pull request 1354", "should_trigger": false, "note": "metadata lookup about reviews"}
