@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        # The anthropic extra is deliberately not installed. CI must never be
+        # able to reach a model: a test that silently starts making real calls
+        # would bill someone and make the suite nondeterministic.
+        run: pip install -e ".[dev]"
+
+      - name: Lint
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+
+      - name: Test
+        run: pytest -q
+
+      - name: The shipped example case file must stay valid
+        run: trigger-evals validate --cases cases/example-pr-review.jsonl
+
+      - name: Dry run must work with no API key present
+        env:
+          ANTHROPIC_API_KEY: ""
+        run: |
+          trigger-evals run \
+            --description tests/fixtures/pr-review-SKILL.md \
+            --cases cases/example-pr-review.jsonl \
+            --repeats 5 --dry-run
+
+      - name: A positives-only case file must be refused (exit 2)
+        run: |
+          printf '%s\n' \
+            '{"query": "a", "should_trigger": true}' \
+            '{"query": "b", "should_trigger": true}' \
+            '{"query": "c", "should_trigger": true}' \
+            '{"query": "d", "should_trigger": true}' > /tmp/positives-only.jsonl
+          set +e
+          trigger-evals validate --cases /tmp/positives-only.jsonl
+          code=$?
+          set -e
+          if [ "$code" -ne 2 ]; then
+            echo "::error::a positives-only case file was accepted; the validator regressed"
+            exit 1
+          fi
